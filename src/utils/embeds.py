@@ -171,6 +171,16 @@ class BotEmbeds:
             value="Manage the server's join link"
         )
 
+        eb.add_field(
+            name="`/embed builder`",
+            value="Send custom embeds"
+        )
+
+        eb.add_field(
+            name="`/gw`",
+            value="Run and manage giveaways"
+        )
+
         return eb
     @staticmethod
     def help_embed() -> Embed:
@@ -202,8 +212,18 @@ class BotEmbeds:
         )
 
         eb.add_field(
-            name="`/smpstatus`",
-            value="Shows the current status of the SMP"
+            name="`/modmail`",
+            value="Send modmail"
+        )
+
+        eb.add_field(
+            name="`/logs`",
+            value="Send and manage server logs"
+        )
+
+        eb.add_field(
+            name="`/credits`",
+            value="See who contributed to the developemnt of PocketBot"
         )
 
         
