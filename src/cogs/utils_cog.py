@@ -34,6 +34,15 @@ class Utils(commands.Cog):
 
         await interaction.response.send_message(embed=embed)
 
+    @app_commands.command(name="credits", description="Show the people behind PocketBot")
+    async def credits(self, interaction: discord.Interaction):
+        embed = discord.Embed(title="PocketBot credits", color=SharedVars.primary_colour)
+        embed.add_field(name="Contributors", value=(
+            "[@ro_mihaiu](https://discord.ro-mihaiu.xyz)\n"
+            "[@mr.absolution](https://discord.com/users/1336019718644957195)"
+        ))
+        await interaction.response.send_message(embed=embed)
+
     @app_commands.command(name='about', description='Information about the bot')
     async def about(self, interaction: discord.Interaction):
         embed, bot_icon, dev_icon = BotEmbeds.about_embed(ver="v0.1.0")
