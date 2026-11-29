@@ -8,6 +8,7 @@ venv/
 env/
 .env
 test.db
+prod.db
 
 # PyCharm / JetBrains IDE stuff
 .idea/
