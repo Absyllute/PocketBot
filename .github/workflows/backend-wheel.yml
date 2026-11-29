@@ -1,0 +1,29 @@
+name: Build PocketBot backend
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "rusty-core/**"
+      - ".github/workflows/backend-wheel.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  wheel:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "maturin>=1.15,<2"
+      - run: maturin build --release --interpreter python --out dist
+        working-directory: rusty-core
+      - run: |
+          python -m pip install rusty-core/dist/*.whl
+          python -c "import bot_backend; bot_backend.init_db(); assert bot_backend.check_modroles(1) == []"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bot-backend-linux-x86_64-cp313
+          path: rusty-core/dist/*.whl
